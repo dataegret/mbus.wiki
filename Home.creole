@@ -109,7 +109,7 @@ mbus.consumen_<qname>_by_<cname>(cnt integer)
 }}}
 Consumes {{{cnt}}} messages from {{{qname}}} by consumer {{{cname}}}. Returns result set {{{mbus.qt_model}}}.
 
-*Complete pub/sub example:*
+  *Complete pub/sub example:*
 {{{
 mbt=# SELECT create_queue('my_topic', 2);
 NOTICE:  CREATE TABLE / UNIQUE will create implicit index "qt$my_topic_iid_key" for table "qt$my_topic"
