@@ -28,8 +28,8 @@ SET search_path = public, mbus;
   * enqueue_time
 
 
- * *Payload* - any hstore
- * *Channel* - or *Message channel* is a term used to designate an abstraction: application can write data to a particular channel and read data from it. In this terms Message channel is something like logical address for message routing. Exact queue is a message channel in mbus. 
+ * **Payload** - any hstore
+ * **Channel*( - or *Message channel* is a term used to designate an abstraction: application can write data to a particular channel and read data from it. In this terms Message channel is something like logical address for message routing. Exact queue is a message channel in mbus. 
  * Queue
  * Topic
  * Consumer
@@ -59,9 +59,9 @@ Posts message to the queue. Returns message id;
 
  * {{{data hstore}}} - message payload in hstore format
  * {{{headers hstore}}} - message headers, assumed for internal usage only, not for application usage. 
- * {{{properties hstore}}} - various properties which are to be set by application (message headers fro application level).
+ * {{{properties hstore}}} - various properties which are to be set by application (message headers for application level).
  * {{{delayed_until timestamp without time zone}}} - message is not to be consumed until this timestamp. 
- * {{{expires timestamp without time zone}}} - message will be not consumed after this timestamp. To clean up queue use {{{clear_queue_<qname>()}}}
+ * {{{expires timestamp without time zone}}} - message will be not consumed after this timestamp. To clean up queue from expired messages use {{{clear_queue_<qname>()}}}
 
 {{{
 mbus.post(
@@ -81,7 +81,7 @@ Consumes one message from {{{qname}}}. Returns result set {{{mbus.qt_model}}}. S
 
 ==Publish/Subscribe==
 
-In current version only durable subscribers are available. Queue cold be turn into topic by creating one or more subscribers.
+In current version both durable and temporary subscribers are available. Queue could be turn into topic by creating one or more subscribers.
 {{{
 mbus.create_consumer(cname text, qname text, p_selector text DEFAULT NULL::text, noindex boolean DEFAULT false)
 }}} 
