@@ -171,3 +171,7 @@ mbt=# SELECT consume('my_topic','flag_false');
 }}}
 
 ===Temporary queues===
+{{{
+mbus.create_temporary_queue()
+}}}
+Creates temporary queue and returns its name. It can be used as ordinal queue with same functions ({{{post}}}, {{{consume}}} etc.)
