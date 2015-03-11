@@ -7,19 +7,19 @@ SET search_path = public, mbus;
 }}}
 
 ===Definitions===
- * *Application* - client program which uses messaging 
- * *Message* - unified format to send and receive data through queues. Could be described by table {{{qt_model}}} in schema {{{mbus}}}:
+ * **Application** - client program which uses messaging 
+ * **Message** - unified format to send and receive data through queues. Could be described by table {{{qt_model}}} in schema {{{mbus}}}:
 
-|| *column*    || *datatype*                  || *description* ||
-|| id          || integer                     || Internal only id, is not to be used by application ||                    
-|| added        || timestamp without time zone || When message was added || 
-|| iid          || text                        || Unique message id. Supposed to be unique among all queues and databases participating in communication || 
-|| delayed_until || timestamp without time zone || Message is not to be consumed until this timestamp || 
-|| expires      || timestamp without time zone || Message will be not consumed after this timestamp || 
-|| received     || integer[]                   || Array of consumer ids, by whose this message was consumed || 
-|| headers      || hstore                      || Message headers, assumed for internal usage only, not for application usage.  || 
-|| properties   || hstore                      || Various properties which are to be set by application (message headers fro application level).|| 
-|| data         || hstore                      || Message payload in hstore format ||
+| **column**    | **datatype**                  | **description** |
+| id          | integer                     | Internal only id, is not to be used by application |
+| added        | timestamp without time zone | When message was added |
+| iid          | text                        | Unique message id. Supposed to be unique among all queues and databases participating in communication |
+| delayed_until | timestamp without time zone | Message is not to be consumed until this timestamp |
+| expires      | timestamp without time zone | Message will be not consumed after this timestamp |
+| received     | integer[]                   | Array of consumer ids, by whose this message was consumed |
+| headers      | hstore                      | Message headers, assumed for internal usage only, not for application usage.  |
+| properties   | hstore                      | Various properties which are to be set by application (message headers fro application level).|
+| data         | hstore                      | Message payload in hstore format |
 
  Headers could be: 
   * seenby
