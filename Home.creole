@@ -29,7 +29,7 @@ SET search_path = public, mbus;
 
 
  * **Payload** - any hstore
- * **Channel*( - or *Message channel* is a term used to designate an abstraction: application can write data to a particular channel and read data from it. In this terms Message channel is something like logical address for message routing. Exact queue is a message channel in mbus. 
+ * **Channel** - or **Message channel** is a term used to designate an abstraction: application can write data to a particular channel and read data from it. In this terms Message channel is something like logical address for message routing. Exact queue is a message channel in mbus. 
  * Queue
  * Topic
  * Consumer
